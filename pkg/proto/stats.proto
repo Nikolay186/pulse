@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "pulse/pkg/proto";
+
+import "google/protobuf/timestamp.proto";
+
+service StatsService {
+  rpc GetSourceStats(GetSourceStatsRequest) returns (GetSourceStatsResponse);
+  rpc GetSummary(GetSummaryRequest) returns (GetSummaryResponse);
+}
+
+message GetSourceStatsRequest {
+  string source = 1;
+  google.protobuf.Timestamp from = 2;
+  google.protobuf.Timestamp to = 3;
+}
+message GetSourceStatsResponse {
+  repeated SourceStats stats = 1;
+}
+
+message GetSummaryRequest {}
+message GetSummaryResponse {
+  repeated SourceStats stats = 1;
+}
+
+message SourceStats {
+  string source = 1;
+  google.protobuf.Timestamp window_start = 2;
+  int32 total_events = 3;
+  int32 error_count = 4;
+  optional double average_latency = 5;
+}
